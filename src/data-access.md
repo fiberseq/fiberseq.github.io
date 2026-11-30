@@ -56,7 +56,7 @@ When using our broadly consented data, please:
 
 ## HPRC R2 Fiber-seq Data
 
-We provide Fiber-seq data for the HPRC Release 2 (R2) samples: aligned CRAMs, the Fiber-seq pangenome graph, and FIRE peak calls. All files are in the public `s3://stergachis/public/HPRCv2/` bucket on Kopah and download without credentials.
+We provide Fiber-seq data for the HPRC Release 2 (R2) samples: aligned CRAMs, the Fiber-seq pangenome graph, and FIRE peak calls. All files are in a public S3 bucket, `s3://stergachis/public/HPRCv2/`, at the endpoint `https://s3.kopah.uw.edu`.
 
 ### HPRCv2 Fiber-seq CRAMs
 

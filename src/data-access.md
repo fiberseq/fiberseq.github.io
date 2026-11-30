@@ -60,9 +60,24 @@ We provide Fiber-seq data for the HPRC Release 2 samples: aligned CRAMs, the Fib
 
 ### HPRCv2 Fiber-seq CRAMs
 
-These CRAMs contain m6A calls, MSP calls, and nucleosome calls for each of the HPRCv2 samples with Fiber-seq data.
+These CRAMs contain m6A calls, MSP calls, and nucleosome calls for each of the HPRCv2 samples with Fiber-seq data. They are CRAM 3.1 files and need samtools/htslib 1.22 or newer to read.
 
-You can find these CRAMs in the following S3 bucket. Data is aligned both to the Donor Specific Assembly (`dsa`) and to GRCh38 (`shared.ref`).
+#### HPRC AWS bucket (DSA alignments)
+
+The official HPRC copies are aligned to each sample's donor-specific assembly (DSA), with the DSA embedded in the CRAM, so no external FASTA is needed. They live under `raw_data/{nanopore,PacBio_HiFi}/fiberseq/` in each sample's directory of `s3://human-pangenomics/working/` (HG002 is under `HPRC_PLUS/`). The HPRC index tables list every file with its S3 path and sequencing metadata:
+
+- [data_fiberseq_hifi_release2_v1.0.index.csv](https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/main/data_tables/sequencing_data/data_fiberseq_hifi_release2_v1.0.index.csv) (PacBio HiFi)
+- [data_fiberseq_ont_release2_v1.0.index.csv](https://github.com/human-pangenomics/hprc_intermediate_assembly/blob/main/data_tables/sequencing_data/data_fiberseq_ont_release2_v1.0.index.csv) (ONT)
+
+For example:
+
+```bash
+aws s3 cp --no-sign-request s3://human-pangenomics/working/HPRC_PLUS/HG002/raw_data/PacBio_HiFi/fiberseq/HG002.dsa.cram .
+```
+
+#### Stergachis lab bucket (DSA and GRCh38 alignments)
+
+Our Kopah bucket has the same data aligned both to the DSA (`dsa`) and to GRCh38 (`shared.ref`):
 
 ```bash
 aws s3 ls --no-sign-request --endpoint-url https://s3.kopah.uw.edu 's3://stergachis/public/HPRCv2/FIRE-bams/'

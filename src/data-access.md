@@ -54,9 +54,13 @@ When using our broadly consented data, please:
 
 - Cite the original studies and data contributors
 
+## HPRC R2 Fiber-seq Data
+
+We provide Fiber-seq data for the HPRC Release 2 (R2) samples: aligned CRAMs, the Fiber-seq pangenome graph, and FIRE peak calls. All files are in a public S3 bucket, `s3://stergachis/public/HPRCv2/`, at the endpoint `https://s3.kopah.uw.edu`.
+
 ### HPRCv2 Fiber-seq CRAMs
 
-We also provide access to Fiber-seq CRAM for the HPRCv2 release. These CRAMs contain m6A calls, MSP calls, and nucleosome calls for each of the HPRCv2 samples with Fiber-seq data.
+These CRAMs contain m6A calls, MSP calls, and nucleosome calls for each of the HPRCv2 samples with Fiber-seq data.
 
 You can find these CRAMs in the following S3 bucket. Data is aligned both to the Donor Specific Assembly (`dsa`) and to GRCh38 (`shared.ref`).
 
@@ -64,9 +68,17 @@ You can find these CRAMs in the following S3 bucket. Data is aligned both to the
 aws s3 ls --no-sign-request --endpoint-url https://s3.kopah.uw.edu 's3://stergachis/public/HPRCv2/FIRE-bams/'
 ```
 
+### HPRCv2 Fiber-seq Pangenome Graph
+
+The FIRE peaks below are called on a pangenome graph built from the HPRCv2 Fiber-seq samples.
+
+```bash
+aws s3 cp --no-sign-request --endpoint-url https://s3.kopah.uw.edu s3://stergachis/public/HPRCv2/graphs/FiberHPRC_allchrSplit.full_w_missing_chrs.gbz .
+```
+
 ### HPRCv2 FIRE Peaks
 
-We provide pangenome graph-based union peak calls for the HPRCv2 Fiber-seq samples. These peaks are called on donor-specific assemblies and then projected to multiple coordinate systems. For full column definitions, thresholds, and methodology, see the
+We provide union peak calls, made on the pangenome graph above, for the HPRCv2 Fiber-seq samples. These peaks are called on donor-specific assemblies and then projected to multiple coordinate systems. For full column definitions, thresholds, and methodology, see the
   [README](https://s3.kopah.uw.edu/stergachis/public/HPRCv2/FIRE-peaks/union-peaks-README.md) included in the bucket.
 
 #### Available files

@@ -70,15 +70,7 @@ aws s3 ls --no-sign-request --endpoint-url https://s3.kopah.uw.edu 's3://stergac
 
 ### HPRCv2 Fiber-seq Pangenome Graph
 
-The FIRE peaks below are called on a pangenome graph built from the HPRCv2 Fiber-seq samples. The graph is a single GBZ file (4.5 GB) that you can read with [vg](https://github.com/vgteam/vg) or other GBZ-aware tools.
-
-Download it directly:
-
-```bash
-curl -O https://s3.kopah.uw.edu/stergachis/public/HPRCv2/graphs/FiberHPRC_allchrSplit.full_w_missing_chrs.gbz
-```
-
-Or with the AWS CLI:
+The FIRE peaks below are called on a pangenome graph built from the HPRCv2 Fiber-seq samples.
 
 ```bash
 aws s3 cp --no-sign-request --endpoint-url https://s3.kopah.uw.edu s3://stergachis/public/HPRCv2/graphs/FiberHPRC_allchrSplit.full_w_missing_chrs.gbz .
